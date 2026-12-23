@@ -23,11 +23,13 @@ jobs:
     name: SwiftPM consumer integration
     runs-on: macos-26
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Check CI log formatting
         run: /usr/bin/ruby Tests/Scripts/ci_log_test.rb
       - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: .ruby-version
           bundler-cache: true
@@ -57,7 +59,9 @@ jobs:
           - { xcode: '26.6', platforms: { name: watchOS, sdks: watchsimulator } }
           - { xcode: '27.3', platforms: { name: watchOS, sdks: watchsimulator } }
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup-xcode
         with:
           version: ${{ matrix.xcode }}
